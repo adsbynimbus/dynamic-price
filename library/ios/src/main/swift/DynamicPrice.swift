@@ -49,9 +49,12 @@ extension BannerView {
                 listener: listener,
                 adView: self,
             )
+            let adWrapper = DPAdView()
+            targetView.addSubview(adWrapper)
+            adWrapper.translatesAutoresizingMaskIntoConstraints = false
             eventHandler.controller = Nimbus.load(
                 ad: nimbusAd.value,
-                container: targetView,
+                container: adWrapper,
                 adPresentingViewController: vc,
                 delegate: eventHandler,
             )
