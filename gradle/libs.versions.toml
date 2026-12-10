@@ -1,6 +1,6 @@
 [versions]
 android = "9.5.3"
-dokka = "2.3.0"
+dokka = "2.3.1"
 kotlin = "2.5.0"
 
 ads-google-legacy = "25.5.0"
