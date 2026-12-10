@@ -30,9 +30,9 @@ Publishers still on the 2.x Nimbus SDKs should update to **Nimbus Android 2.37.4
 
 | Platform                                     | Minimum Requirements                                                     |
 |:---------------------------------------------|:-------------------------------------------------------------------------|
-| [**Android Next Gen**](library/android)      | SDK 24 (Android 7.0), Kotlin 2.1, JVM 17, GMA Next Gen 1.6.0,  Nimbus 3+ |
-| [**Android Legacy**](library/android-legacy) | SDK 23 (Android 6.0), Kotlin 2.1, JVM 11, GMA (Legacy) 25.0.0, Nimbus 3+ |
-| [**iOS**](library/ios)                       | iOS 15.0, Swift 5.10, GMA 12, Nimbus 3+                                  |
+| [**Android Next Gen**](library/android)      | SDK 24 (Android 7.0), Kotlin 2.2, JVM 17, GMA Next Gen 1.6.0,  Nimbus 3.1.1 |
+| [**Android Legacy**](library/android-legacy) | SDK 23 (Android 6.0), Kotlin 2.2, JVM 11, GMA (Legacy) 25.0.0, Nimbus 3.1.1 |
+| [**iOS**](library/ios)                       | iOS 15.0, Swift 5.10, GMA 12, Nimbus 3.1.0                                  |
 
 ## Integration
 
@@ -46,7 +46,7 @@ dependencies {
     implementation("com.adsbynimbus.dynamicprice:dynamicprice:3.0.0")
 
     // For use with the Google Mobile Ads (Legacy) SDK
-    implementation("com.adsbynimbus.dynamicprice:dynamicprice-legacy:3.0.0")
+    implementation("com.adsbynimbus.dynamicprice:dynamicprice-legacy:3.0.2")
 }
 ```
 
