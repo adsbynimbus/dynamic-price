@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalMaterial3Api::class)
-
 package com.adsbynimbus.dynamicprice.sample
 
 import android.content.Context
