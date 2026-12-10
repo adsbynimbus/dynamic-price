@@ -58,6 +58,8 @@ updates:
       - dependency-name: "org.jetbrains.compose.material3:material3"
       - dependency-name: "com.google.protobuf:protobuf-javalite"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "io.mockk:mockk"
+        versions: ["1.14.13"]
 
   - package-ecosystem: "swift"
     directory: "/"
