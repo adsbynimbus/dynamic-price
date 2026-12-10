@@ -57,7 +57,10 @@ extension BannerView {
                 .onError(eventHandler.errorHandler)
             eventHandler.ad = inlineAd
             Task { @MainActor in
-                try? await inlineAd.show(in: targetView, adPresentingViewController: vc)
+                let adWrapper = DPAdView()
+                targetView.addSubview(adWrapper)
+                adWrapper.translatesAutoresizingMaskIntoConstraints = false
+                _ = try? await inlineAd.show(in: adWrapper, adPresentingViewController: vc)
             }
             targetView.dynamicPriceAd = eventHandler
         }

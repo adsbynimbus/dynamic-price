@@ -75,6 +75,24 @@ internal struct DynamicPriceRenderer: Codable {
     }
 }
 
+internal class DPAdView : UIView {
+
+    public override func didMoveToWindow() {
+        guard let _ = window, let superview else { return }
+        superview.bringSubviewToFront(self)
+    }
+
+    public override func didMoveToSuperview() {
+        guard let superview else { return }
+        NSLayoutConstraint.activate([
+            leadingAnchor.constraint(equalTo: superview.leadingAnchor),
+            trailingAnchor.constraint(equalTo: superview.trailingAnchor),
+            topAnchor.constraint(equalTo: superview.topAnchor),
+            bottomAnchor.constraint(equalTo: superview.bottomAnchor),
+        ])
+    }
+}
+
 internal let logger = Logger(subsystem: "DynamicPrice", category: "rendering")
 
 extension UIWindow {
