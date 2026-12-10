@@ -38,6 +38,12 @@ updates:
       libs:
         patterns:
           - "*"
+        exclude-patterns:
+          - "com.adsbynimbus*"
+          - "com.amazon*"
+          - "*play-services-ads"
+          - "*ads-mobile-sdk"
+          - "com.iabtcf*"
     ignore:
       - dependency-name: "com.google.protobuf:protobuf-javalite"
         update-types: ["version-update:semver-major"]
