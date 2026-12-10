@@ -36,13 +36,14 @@ import Testing
         #expect(targetView?.dynamicPriceAd != nil)
 
         // We need to wait for the async block in the implementation
-        #expect(targetView?.subviews.last is NimbusAdView)
+        #expect(targetView?.subviews.last is DPAdView)
+        #expect(targetView?.subviews.last?.subviews.first is NimbusAdView)
         bannerView.subviews.forEach {
             $0.removeFromSuperview()
         }
         targetView = nil
         try? await Task.sleep(nanoseconds: 16_000_000)
-        #expect((bannerView.subviews.last is NimbusAdView) == false)
+        #expect((bannerView.subviews.last is DPAdView) == false)
     }
 
     @Test func `Attach AdView at app event`() async throws {
@@ -51,13 +52,14 @@ import Testing
 
         // no adview yet
         let targetView = bannerView.targetView
-        #expect((targetView.subviews.last is NimbusAdView) == false)
+        #expect((targetView.subviews.last is DPAdView) == false)
 
         bannerView.handleEventForNimbus(name: "na_render", info: renderInfo.json)
 
         try? await Task.sleep(nanoseconds: 16_000_000)
 
-        #expect(targetView.subviews.last is NimbusAdView)
+        #expect(targetView.subviews.last is DPAdView)
+        #expect(targetView.subviews.last?.subviews.first is NimbusAdView)
     }
 
     @Test func `Client listener receives Nimbus events`() async throws {
@@ -119,9 +121,10 @@ import Testing
             return
         }
 
-        #expect(targetView.subviews.last is NimbusAdView)
+        #expect(targetView.subviews.last is DPAdView)
+        #expect((targetView.subviews.last?.subviews.first is NimbusAdView))
         targetView.dynamicPriceAd?.errorHandler(.init(domain: .init(rawValue: ""), stage: .render))
-        #expect((targetView.subviews.last is NimbusAdView) == false)
+        #expect((targetView.subviews.last?.subviews.first is NimbusAdView) == false)
     }
 
 
