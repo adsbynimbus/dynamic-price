@@ -3,7 +3,7 @@ android = "9.5.3"
 dokka = "2.3.1"
 kotlin = "2.5.0"
 
-ads-google-legacy = "25.5.0"
+ads-google-legacy = "25.6.0"
 ads-google-legacy-min = "25.0.0"
 ads-google-nextgen = "1.7.0"
 ads-nimbus = "3.1.1"
